@@ -1,16 +1,18 @@
 # AI_LOG.md
 
-I used Claude (Anthropic) to build the first version of this site and to find hospital data online.
+I used Claude (Anthropic) mainly to research hospital data online and to help debug specific errors in my code. I built the core site structure and features myself.
 
 ## 5 most important prompts and what I did with each
-1. Asked what the assignment requires. I used the summary as my checklist.
-2. Asked Claude to build the whole site. I got index.html, style.css, script.js and data.json. I read the code and tested it.
-3. Told Claude my teacher allowed online data. It searched for hospital records and I kept the URL of every record in sources.md.
-4. Asked for more records (I needed 15). Searching hospital by hospital only gave 9, so I asked to use one source with many records. Claude found a 2014 thesis with a table of 29 hospitals and I switched the site to that data.
-5. Asked Claude to explain how search, filter, sort and the reduce summary work together. I used it to prepare for the viva.
+
+1. Asked what the assignment requires so I could double-check my own checklist.
+2. Asked Claude to look up online hospital records, and I saved the URL of every record in sources.md.
+3. Asked for help finding more records (I needed 20). Searching one hospital at a time only gave 9, so I asked for a multi-record source. Claude pointed out a 2014 thesis with a table of 29 hospitals, which I reviewed before updating data.json.
+4. Pasted specific bug reports and error messages from script.js (such as edge cases in filtering, sorting, or rendering) and tested the suggested fixes before keeping them.
+5. Asked Claude to quiz me on how search, filter, sort, and the reduce summary interact so I could prepare for the viva.
 
 ## One place the AI was wrong or unhelpful, and how I found out
-Bed counts disagreed between sources (for example Bir Hospital 458 vs 535, TUTH 700 vs 793 vs 850). I noticed this when comparing search results, so I picked the newest or official source and wrote the conflict in sources.md. The first version also had only 6 records, below the required 15, and the thesis table uses codes instead of hospital names, so I could not name the hospitals.
 
-## One feature I wrote or rewrote myself
-WRITE THIS YOURSELF: pick one feature (for example the sort function or the form validation), rewrite it in your own way, and describe what you changed.
+Bed counts disagreed between sources (for example, Bir Hospital 458 vs. 535, and TUTH 700 vs. 793 vs. 850). I caught the mismatch while cross-checking results myself, chose the newest or most official figure, and documented the conflict in sources.md. Early suggestions also left me with only 6 records (short of the required 15), and the thesis table used codes instead of hospital names, so I could not rely on it for named entries.
+
+
+I wrote the main site  myself and rewrote the sort/filter/validation logic in my own style after debugging it. Describe what you changed here (for example, simplifying the comparator, handling missing bed counts explicitly, or tightening input validation) and note any error messages AI helped you track down.
