@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kathmandu Valley General Hospitals · SDG 3</title>
+<meta name="description" content="Compare beds, nurses and patients of 29 general hospitals in the Kathmandu Valley. SDG 3: Good Health and Well-being.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#hospitals">Skip to hospitals</a>
+<header class="top">
+  <p class="brand">Valley Beds</p>
+  <nav aria-label="Main"><a href="#about">The problem</a><a href="#hospitals">Hospitals</a><a href="#report">Report</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <h1>How big are the Kathmandu Valley’s general hospitals?</h1>
+    <p>Compare 29 general hospitals by district and bed capacity. Save the ones you want to remember.</p>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <h2 id="about-h">SDG 3 and the local problem</h2>
+    <p>SDG 3 asks for healthy lives and well-being for everyone by 2030. In the Kathmandu Valley, people from every district come for treatment, so hospital beds, and especially intensive care beds, run short.</p>
+    <p>A survey of 51 Valley hospitals with 50 or more beds found that 33 had an ICU. Together they had 331 ICU beds, only 4.7% of all hospital beds. <small>Source: Shrestha et al. (2011), via <a href="https://connect.springerpub.com/content/sgrwfccn/12/2/40.full.pdf">Springer Publishing</a>.</small></p>
+    <p>The hospital records below come from a 2014 study of 29 general hospitals in Kathmandu, Bhaktapur and Lalitpur (data for fiscal year 2069/70 BS, about 2012/13). The study did not publish hospital names, so each hospital has a code (H01 to H29). The numbers are over ten years old, so use them to compare sizes, not as today’s counts. <small>Source: Hyoju (2014), Tribhuvan University, Institute of Engineering.</small></p>
+  </section>
+
+  <section id="hospitals" aria-labelledby="h-h">
+    <h2 id="h-h">Hospitals</h2>
+    <div class="controls">
+      <label>Search <input type="search" id="search" placeholder="Hospital code or district"></label>
+      <label>District <select id="category"><option value="all">All districts</option></select></label>
+      <label>Sort <select id="sort">
+        <option value="none">Default order</option>
+        <option value="desc">Most beds first</option>
+        <option value="asc">Fewest beds first</option></select></label>
+    </div>
+    <div id="summary" class="summary" aria-live="polite"></div>
+    <p id="message" class="message" role="status" hidden></p>
+    <div id="cards" class="cards"></div>
+  </section>
+
+  <section id="report" aria-labelledby="r-h">
+    <h2 id="r-h">Report a hospital</h2>
+    <form id="report-form" novalidate>
+      <label for="f-name">Hospital name or code</label>
+      <input id="f-name" name="name" type="text" required><span class="err" id="e-name"></span>
+      <label for="f-district">District</label>
+      <select id="f-district" name="district" required>
+        <option value="">Choose one</option><option>Kathmandu</option><option>Bhaktapur</option><option>Lalitpur</option></select>
+      <span class="err" id="e-district"></span>
+      <label for="f-beds">Number of beds</label>
+      <input id="f-beds" name="beds" type="number" min="1" max="2000" required><span class="err" id="e-beds"></span>
+      <label for="f-nurses">Number of nurses</label>
+      <input id="f-nurses" name="nurses" type="number" min="0" max="2000" required><span class="err" id="e-nurses"></span>
+      <button type="submit">Add to the list</button>
+    </form>
+  </section>
+</main>
+<footer><p>Data from an online source (Hyoju, 2014), checked 20 December 2026. Made for BIT60124 Web Technology, Phoenix College of Management.</p></footer>
+<script src="script.js"></script>
+</body>
+</html>
