@@ -1,6 +1,6 @@
 # NETWORK.md
 
-Site: https://YOUR-USERNAME.github.io/sdg-local-impact/
+Site: https://Flo-69.github.io/sdg-local-impact/
 
 (Replace every ___ and YOUR-USERNAME. Add your screenshots to the repo and link them like this: ![page request](network-page.png))
 
