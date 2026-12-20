@@ -1,0 +1,37 @@
+:root{--bg:#f6f7f4;--ink:#16221f;--teal:#0f4c4a;--red:#b3261e;--line:#cfd6d2;--card:#fff;--muted:#4a5753}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+h1,h2,.brand{font-family:Georgia,serif;line-height:1.2}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:.5rem}
+/* Flexbox navbar */
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;padding:.75rem 1rem;background:var(--teal);color:#fff}
+.brand{margin:0;font-size:1.25rem}
+nav{display:flex;gap:1rem}nav a{color:#fff}
+main{max-width:70rem;margin:auto;padding:0 1rem}
+section{padding:1.5rem 0}
+.hero{border-bottom:4px solid var(--red)}
+.hero h1{font-size:1.9rem;max-width:22ch}
+.controls{display:flex;flex-direction:column;gap:.75rem}
+label{display:block;font-weight:600}
+input,select,button{font:inherit;padding:.5rem;border:1px solid var(--muted);border-radius:4px;width:100%}
+button{background:var(--teal);color:#fff;border:0;cursor:pointer;width:auto;padding:.6rem 1rem}
+.summary{display:flex;flex-wrap:wrap;gap:1.5rem;margin:1rem 0;padding:.75rem 1rem;background:#e4ece8;border-left:4px solid var(--teal)}
+.summary strong{font-size:1.4rem}
+.message{padding:1rem;background:#fdecea;border-left:4px solid var(--red)}
+/* Grid of cards */
+.cards{display:grid;grid-template-columns:1fr;gap:1rem}
+.card{background:var(--card);border:1px solid var(--line);padding:1rem}
+.card h3{margin:.2rem 0}
+.card .beds{font:700 2rem Georgia,serif;color:var(--teal);margin:0}
+.card dl{margin:.5rem 0;color:var(--muted)}
+.card dt{display:inline}.card dd{display:inline;margin:0}
+.tag{font-weight:700;color:var(--red)}
+.fav{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+.fav[aria-pressed="true"]{background:var(--teal);color:#fff}
+form{max-width:28rem;display:grid;gap:.4rem}
+.err{color:var(--red);font-size:.9rem;min-height:1.2em}
+footer{padding:1rem;text-align:center;color:var(--muted)}
+@media (min-width:600px){.cards{grid-template-columns:repeat(2,1fr)}.controls{flex-direction:row}.controls label{flex:1}}
+@media (min-width:1000px){.cards{grid-template-columns:repeat(3,1fr)}.hero h1{font-size:2.6rem}}
